@@ -129,9 +129,9 @@ var CONTA="36240da4-b323-4050-9e8b-3e39ff607d5c",PLAYER="6b22b4dbfe4a7432c3afb69
 var BOTAO_SEGUNDO=175;  /* segundo da VSL em que o botao aparece */
 var VIDEO_CURTO="";     /* player VTurb do video de 34s. Vazio = a tela e pulada */
 var TESTE=/[?&]teste=1/.test(location.search); /* ?teste=1 mostra o botao em 8s */
-var CHECKOUT={Completo:"",Essencial:""}; /* links da Wiven */
-var PIXEL_ID="";        /* pixel proprio. Nunca enviar nome nem respostas */
-if(/^\d+$/.test(PIXEL_ID)){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init',PIXEL_ID);fbq('track','PageView')}
+var CHECKOUT={Completo:"",Essencial:""}; /* links da Perfect Pay */
+var PIXEL_ID="1182555307582346";        /* pixel proprio. Nunca enviar nome nem respostas */
+if(/^\d+$/.test(PIXEL_ID)&&(!TESTE||/[?&]px=1/.test(location.search))){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('set','autoConfig',false,PIXEL_ID);fbq('init',PIXEL_ID);fbq('track','PageView')}
 function ev(n){if(window.fbq)fbq('trackCustom',n)}
 var R={nome:'',ref:''};
 function h(t){return '<h1 tabindex="-1">'+t+'</h1>'}
@@ -179,8 +179,8 @@ function nome(){var n=$('nome'),b=$('okNome');n.value=R.nome;b.disabled=!n.value
 function carro(){var k=0,c=$('carCard'),d=$('carDots'),iv;function show(i){k=(i+COMENT.length)%COMENT.length;c.innerHTML=com(COMENT[k]);d.innerHTML=COMENT.map(function(_,j){return '<button class="dot'+(j==k?' on':'')+'" aria-label="Comentário '+(j+1)+'"></button>'}).join('');[].forEach.call(d.children,function(e,j){e.onclick=function(){show(j);re()}})}function re(){clearInterval(iv);iv=setInterval(function(){show(k+1)},4500);timers.push(iv)}$('carPrev').onclick=function(){show(k-1);re()};$('carNext').onclick=function(){show(k+1);re()};show(0);re()}
 function carrega(){ev('Quiz_Completo');var k=0,c=$('loadCard');c.innerHTML=com(COMENT[0]);timers.push(setInterval(function(){k=(k+1)%COMENT.length;c.innerHTML=com(COMENT[k])},2600));var at=250;[1900,1900,2300].forEach(function(dur,i){later(function(){var t0=performance.now(),iv=setInterval(function(){var p=Math.min(100,Math.round((performance.now()-t0)/dur*100));$('load'+i).style.width=p+'%';$('pct'+i).textContent=p+'%';if(p>=100)clearInterval(iv)},30);timers.push(iv)},at);at+=dur+250});later(function(){go(N-1)},at+500)}
 function fim(){$('rf').textContent=(R.ref||'Café da manhã').toLowerCase();var q=location.search.slice(1),ab=false;
-document.querySelectorAll('a.checkout').forEach(function(a){var u=CHECKOUT[a.dataset.plano];if(u)a.href=u+(q?(u.indexOf('?')>-1?'&':'?')+q:'');a.onclick=function(e){if(!u)e.preventDefault();if(window.fbq)fbq('track','AddToCart',{content_name:a.dataset.plano,currency:'BRL',value:+a.dataset.valor})}});
-function abre(){if(ab)return;ab=true;$('planos').style.display='block';$('waiting').style.display='none';ev('Oferta_Apareceu')}
+document.querySelectorAll('a.checkout').forEach(function(a){var u=CHECKOUT[a.dataset.plano];if(u)a.href=u+(q?(u.indexOf('?')>-1?'&':'?')+q:'');a.onclick=function(e){if(!u){e.preventDefault();return}if(window.fbq)fbq('track','AddToCart',{content_name:a.dataset.plano,currency:'BRL',value:+a.dataset.valor})}});
+function abre(){if(ab)return;ab=true;$('planos').style.display='block';$('waiting').style.display='none';if(window.fbq)fbq('track','ViewContent',{content_name:'Oferta',currency:'BRL',value:29.90})}
 if(TESTE)later(abre,8000);var ok=false,s=player($('vsl'),PLAYER,function(p){ok=true;p.displayHiddenElements(BOTAO_SEGUNDO,['.hide'],{persist:true})});s.onerror=abre;
 timers.push(setInterval(function(){if(getComputedStyle($('sinal')).display!='none')abre()},300));later(function(){if(!ok&&!customElements.get('vturb-smartplayer'))abre()},12000)}
 $('backBtn').onclick=function(){if(current)go(current-1)};
