@@ -168,9 +168,9 @@ function mm(t){t=Math.max(0,Math.round(t));return Math.floor(t/60)+':'+('0'+t%60
 bt.onclick=function(){if(el.paused){el.play();if(!st.deu_play){st.deu_play=true;st.ligou_som=true;envia(true);ev('Audio_Play')}}else el.pause()};
 el.onplay=function(){$('aud').classList.add('tocando')};el.onpause=function(){$('aud').classList.remove('tocando');envia(true)};
 el.ontimeupdate=function(){var t=el.currentTime,d=el.duration||a[2],k=Math.floor(t/d*barras.length);for(var i=0;i<barras.length;i++)barras[i].className=i<k?'on':'';tt.textContent=mm(d-t);if(t>st.max_t)st.max_t=Math.floor(t);envia(false)};
-el.onended=function(){st.max_t=Math.round(a[2]);envia(true);ev('Audio_Fim');var c=screen_.querySelector('[data-next]');if(c)c.classList.add('pulsa')};
+el.onended=function(){st.max_t=Math.round(a[2]);st.viu_planos=true;envia(true);ev('Audio_Fim');var c=screen_.querySelector('[data-next]');if(c)c.classList.add('pulsa')};
 screen_.querySelectorAll('[data-next]').forEach(function(b){b.addEventListener('click',function(){st.clicou='video';el.pause();envia(true)})});
-timers.push({});var sai=function(){el.pause()};window.__audSai=sai}
+envia(true);window.__audSai=function(){el.pause();envia(true)}}
 function mopts(l,k){return '<div class="options">'+l.map(function(o){return '<button class="option multi" data-k="'+k+'" data-v="'+o[1]+'"><span class="emo" aria-hidden="true">'+o[0]+'</span><span>'+o[1]+'</span><span class="ck" aria-hidden="true"></span></button>'}).join('')+'</div><button class="cta" id="okMulti" disabled>Continuar</button>'}
 var steps=[
 function(){return '<p class="intro">Avaliação de 2 minutos. No final você vai descobrir o seu estágio e o que fazer AGORA.</p>'+h('Responda com sinceridade. As próximas perguntas vão revelar o que está acontecendo com suas pernas.')+'<p class="esc" style="font-size:20px;margin:12px 0 12px">Qual dessas situações mais te descreve hoje?</p>'+img('marca.jpg','Perna com marca funda deixada pela meia',800,1000,'baixa')+opts([['🤔','Eu achava que era normal, que todo mundo tinha marcas assim'],['🍊','Sempre disseram que era celulite, mas eu sei que é mais que isso'],['🧦','Fico marcada até com o elástico da meia, e dói quando tiro'],['🙄','Já me disseram que é frescura, que é só fechar a boca, mas nada muda']],'dor')},
