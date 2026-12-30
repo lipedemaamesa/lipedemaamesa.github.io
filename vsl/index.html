@@ -1,0 +1,156 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><meta name="color-scheme" content="light"><link rel="icon" href="data:,"><title>Lipedema à Mesa: assista ao vídeo</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net"><script src="../vsl-player.js"></script>
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    background:#faf3f7;color:#2b0a45;line-height:1.45;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  button{font:inherit;cursor:pointer;min-height:44px}
+  .wrap{max-width:520px;margin:0 auto;background:#fff;min-height:100dvh;box-shadow:0 0 24px rgba(20,60,35,.08);display:flex;flex-direction:column}
+  /* ---------- topo fixo (etapas 1–19) ---------- */
+  .top{position:sticky;top:0;background:#fff;z-index:10;padding:14px 20px 10px}
+  .logo{display:flex;align-items:center;justify-content:center;gap:8px;font-weight:800;font-size:17px;letter-spacing:.02em;color:#4a0566;text-align:center}
+  .logo .leaf{width:30px;height:30px;flex:0 0 30px;border-radius:50%;background:#d6006d;display:grid;place-items:center}
+  .logo .leaf svg{width:18px;height:18px}
+  .logo img{width:84px;height:84px;display:block}
+  .hero-img{display:block;width:100%;height:auto;border-radius:16px;margin:14px 0 20px}
+  .progress-row{display:flex;align-items:center;gap:10px;margin-top:12px}
+  .back{width:36px;height:36px;flex:0 0 36px;border:0;background:transparent;border-radius:50%;display:grid;place-items:center;color:#374151;padding:0}
+  .back:hover{background:#fff0f7}
+  .back svg{width:22px;height:22px}
+  .back-spacer{width:36px;flex:0 0 36px}
+  .track{flex:1;height:10px;background:#f6e3ed;border-radius:999px;overflow:hidden}
+  .fill{height:100%;width:0;background:linear-gradient(90deg,#f0208f,#d6006d);border-radius:999px;transition:width .45s ease}
+  /* ---------- conteúdo ---------- */
+  main{flex:1;padding:18px 20px 34px;animation:fade .28s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){main{animation:none}.fill{transition:none}}
+  h1{font-size:25px;line-height:1.25;margin:6px 0 10px;text-align:center;font-weight:800}
+  h1:focus{outline:none}
+  .subtitle{text-align:center;color:#4b5563;font-size:16px;margin:0 0 18px}
+  .kicker-title{text-align:center;font-size:15px;font-weight:700;color:#d6006d;text-transform:uppercase;letter-spacing:.06em;margin:0 0 6px}
+  .info-text{font-size:17px;text-align:center;color:#3a2148;margin:14px 2px 18px}
+  .info-text strong{color:#4a0566}
+  /* imagens das etapas */
+  .print-img{display:block;width:100%;height:auto;border-radius:16px;border:1px solid #f7c9e0}
+  /* opções */
+  .options{display:flex;flex-direction:column;gap:12px;margin-top:6px}
+  .option{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:#fff;border:2px solid #f3d9e7;border-radius:14px;padding:16px 18px;font-size:17px;font-weight:600;color:#1f2937;box-shadow:0 1px 3px rgba(20,60,35,.06);transition:border-color .15s,background .15s,transform .1s}
+  .option:hover{border-color:#eda0c8}
+  .option:active{transform:scale(.99)}
+  .option .emo{font-size:24px;flex:0 0 auto;line-height:1}
+  .option.selected{border-color:#d6006d;background:#fff0f7}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}
+  .grid2 .option{flex-direction:column;text-align:center;gap:10px;padding:14px 10px 16px;font-size:15.5px}
+  .grid2 .thumb{width:100%;aspect-ratio:150/167;border-radius:10px;overflow:hidden;display:block}
+  .grid2 .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .grid2 .thumb svg{width:38px;height:38px;opacity:.8}
+  .t1{background:linear-gradient(160deg,#fdf3e7,#f7e3c8)}
+  .t2{background:linear-gradient(160deg,#eaf6ee,#cde7d4)}
+  .t3{background:linear-gradient(160deg,#fdecec,#f6d2d2)}
+  .t4{background:linear-gradient(160deg,#eef2f7,#d8e2ee)}
+  /* botão continuar / CTA */
+  .cta{display:block;width:100%;border:0;border-radius:14px;background:linear-gradient(180deg,#f0208f,#b0005a);color:#fff;font-size:19px;font-weight:800;padding:17px 18px;text-align:center;text-decoration:none;box-shadow:0 6px 16px rgba(214,0,109,.32);margin-top:20px}
+  .cta:active{transform:scale(.99)}
+  /* vídeo */
+  .video{position:relative;width:min(100%,340px);margin:14px auto 6px;aspect-ratio:9/16;max-height:560px;border-radius:18px;overflow:hidden;background:linear-gradient(170deg,#4a0566,#2b0a45 70%);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;padding:24px;box-shadow:0 10px 26px rgba(10,40,22,.28)}
+  .video .v-tag{position:absolute;top:14px;left:14px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:4px 10px}
+  .video .v-head{font-size:26px;font-weight:900;line-height:1.2;letter-spacing:.01em;text-shadow:0 2px 10px rgba(0,0,0,.4)}
+  .video .v-sub{font-size:14.5px;color:#d7ecdd;max-width:250px}
+  .play{width:78px;height:78px;border-radius:50%;border:0;background:#f0208f;display:grid;place-items:center;box-shadow:0 0 0 10px rgba(214,0,109,.25);padding:0}
+  .play svg{width:34px;height:34px;margin-left:4px}
+  .video .v-dur{font-size:13px;font-weight:700;background:rgba(0,0,0,.35);border-radius:8px;padding:4px 10px}
+  .video .v-cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .video .v-tag,.video .play,.video .v-dur{position:relative;z-index:2}
+  .video .v-tag{position:absolute}
+  details.copy{margin:16px auto 0;max-width:460px;background:#fff5fa;border:1px solid #f3d9e7;border-radius:12px;padding:12px 16px;font-size:14.5px;color:#374151}
+  details.copy summary{cursor:pointer;font-weight:700;color:#4a0566;min-height:32px;display:flex;align-items:center}
+  details.copy p{margin:10px 0}
+  /* autoridade / depoimentos */
+  .authority-sub{text-align:center;font-size:18px;font-weight:700;color:#4a0566;margin:2px 0 6px}
+  .green-box{background:#fff0f7;border:2px solid #d6006d;border-radius:14px;padding:16px 18px;text-align:center;font-size:17.5px;font-weight:800;color:#4a0566;margin:16px 0 20px}
+  .carousel{position:relative}
+  .chat-card{background:#fff5fa;border:1px solid #f7c9e0;border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:12px}
+  .chat-head{display:flex;align-items:center;gap:12px}
+  .avatar{width:46px;height:46px;flex:0 0 46px;border-radius:50%;overflow:hidden;background:#fbd9ea}
+  .avatar img{width:100%;height:100%;object-fit:cover;display:block}
+  .chat-name{font-weight:800;font-size:16.5px}
+  .stars{color:#f59e0b;font-size:15px;letter-spacing:2px}
+  .car-nav{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:14px}
+  .car-btn{width:40px;height:40px;border-radius:50%;border:2px solid #f7c9e0;background:#fff;color:#4a0566;font-size:18px;display:grid;place-items:center;padding:0}
+  .dots{display:flex;gap:2px}
+  .dot{width:36px;height:36px;min-height:36px;border:0;padding:0;background:transparent;display:grid;place-items:center}
+  .dot::after{content:"";width:9px;height:9px;border-radius:50%;background:#e6c3d6}
+  .dot.on::after{background:#d6006d}
+  /* carregamento */
+  .loading-title{font-size:24px}
+  .load-bars{display:flex;flex-direction:column;gap:22px;margin:30px 2px 34px}
+  .load-row .load-label{display:flex;justify-content:space-between;font-size:16px;font-weight:600;color:#3a2148;margin-bottom:8px}
+  .load-row .pct{font-weight:800;color:#b0005a}
+  .load-track{height:14px;background:#f6e3ed;border-radius:999px;overflow:hidden}
+  .load-fill{height:100%;width:0;background:linear-gradient(90deg,#f0208f,#d6006d);border-radius:999px}
+  /* página final */
+  .final-head{font-size:24px;margin-top:14px}
+  .cta-wrap{max-width:460px;margin:0 auto;width:100%}
+  .cta-final{font-size:18.5px;padding:19px 14px;border-radius:14px;animation:pulse 1.6s ease-in-out infinite}
+  @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.025)}}
+  @media (prefers-reduced-motion:reduce){.cta-final{animation:none}}
+  .delay-note{text-align:center;font-size:13px;color:#6b7280;margin:14px 8px 0}
+  .waiting{text-align:center;font-size:14px;color:#6b7280;margin-top:22px}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  @media (min-width:560px){main{padding:24px 34px 40px}.top{padding:16px 34px 12px}}
+
+  .logo svg{width:92px;height:92px;display:block}
+  input.nome{width:100%;font-family:inherit;font-size:21px;font-weight:600;padding:18px;border:2px solid #f3d9e7;border-radius:14px;text-align:center;color:#2b0a45;margin:8px 0 0}
+  input.nome:focus{outline:3px solid #f0a3cb;border-color:#d6006d}
+  .cta:disabled{opacity:.45;box-shadow:none}
+  .fonte{font-size:13px;color:#6b5874;text-align:center;margin:14px 6px 0}
+  .coment{background:#fff5fa;border:1px solid #f7c9e0;border-radius:16px;padding:26px 20px;text-align:center;min-height:190px;display:flex;flex-direction:column;justify-content:center}
+  .coment p{font-size:21px;font-weight:700;line-height:1.35;margin:0 0 12px;color:#2b0a45}.coment span{font-size:15px;color:#6b5874}
+  .vt{margin:14px 0 6px}
+  body{background:#fff;color:#22222b}.wrap{box-shadow:none}h1,.coment p{color:#22222b}.info-text,.subtitle{color:#4b4b57}.info-text strong,.authority-sub{color:#22222b}
+  .kicker-title{color:#8a8a96;font-size:13px}.option{border:1.5px solid #e6e6ec;box-shadow:none;color:#2c2c36}.option.selected{background:#fff5fa}.track,.load-track{background:#efeff3}.track{height:8px}
+  .fill,.load-fill,.cta{background:#d6006d}.cta{box-shadow:none}.hero-img{border-radius:14px}
+  .green-box{background:#fafafc;border:1.5px solid #e6e6ec;color:#2c2c36;font-size:16.5px;font-weight:700}.coment{background:#fafafc;border-color:#e6e6ec}.coment span,.fonte,.rodape{color:#6d6d79}
+  .esc{text-align:center;font-size:23px;line-height:1.25;margin:30px 0 16px;font-weight:800}
+  .pl{border:1.5px solid #e6e6ec;border-radius:16px;padding:20px 18px;margin:0 0 16px;background:#fff}.pl.top{border:2px solid #d6006d}.pl h3{font-size:22px;margin:0 0 10px;text-align:center}.pl img{width:100%;height:auto;border-radius:12px;display:block;margin-bottom:12px}
+  .tag{display:block;text-align:center;font-size:14px;font-weight:800;color:#b0005a;background:#fff0f7;border-radius:999px;padding:6px 10px;margin:0 0 12px}
+  .pl ul{list-style:none;margin:0;padding:0}.pl li{display:flex;gap:10px;align-items:center;padding:7px 0;font-size:16.5px;color:#2c2c36}.pl li svg{flex:none}
+  .pr{font-size:44px;font-weight:800;text-align:center;margin:12px 0 0;line-height:1}.pr small{font-size:20px}.uma{text-align:center;font-size:14px;color:#6d6d79;margin:6px 0 0}.pl .cta{margin:14px 0 12px}.cta.vaz{background:#fff;color:#b0005a;border:2px solid #d6006d;font-size:17px}
+  .gar{display:flex;align-items:center;gap:16px;background:#fafafc;border-radius:16px;padding:14px}.gar img{width:96px;height:96px;border-radius:12px;flex:none}.gar p{margin:0;font-size:15.5px;color:#4b4b57}
+  details.copy{background:#fff;border-color:#e6e6ec;margin:0 0 10px;max-width:none;font-size:15.5px}details.copy summary{color:#22222b}
+  .hide{display:none}.cta-final{font-size:17px;padding:19px 6px}
+
+  .intro{background:#fff0f7;border-radius:14px;padding:12px 14px;margin:0 0 14px;font-size:15px;line-height:1.4;color:#4a0566;text-align:center}
+  .res-tag{display:inline-block;background:#d6006d;color:#fff;font-weight:800;font-size:13px;letter-spacing:.06em;border-radius:999px;padding:6px 12px;margin:0 0 10px}
+  .perfil{border:2px solid #d6006d;border-radius:16px;padding:16px 18px;margin:6px 0 14px;background:#fff}
+  .perfil b{display:block;font-size:22px;color:#4a0566;margin:0 0 6px}.perfil p{margin:0;font-size:16.5px;color:#2c2c36;line-height:1.45}
+  .card{border:1.5px solid #e6e6ec;border-radius:14px;padding:12px 14px;margin:0 0 10px;background:#fafafc}
+  .card small{display:block;font-size:13px;color:#6d6d79;margin:0 0 4px}.card span{font-size:16.5px;font-weight:700;color:#22222b}
+  .video-box{display:flex;gap:12px;align-items:center;background:#4a0566;color:#fff;border-radius:16px;padding:16px;margin:16px 0 12px}
+  .video-box .play{flex:none;width:52px;height:52px;border-radius:50%;background:#ffd400;display:grid;place-items:center}
+  .video-box p{margin:0;font-size:15.5px;line-height:1.45}.video-box b{display:block;font-size:18px;margin:0 0 4px}
+  .hero-img.baixa{max-height:210px;width:100%;object-fit:cover;object-position:center 60%}
+  .seta{position:relative}.rodape{padding:0 24px 22px;font-size:13px;color:#6b5874;text-align:center}
+.wrap{padding-top:6px}.logo svg{width:70px;height:70px}</style></head><body><div class="wrap"><header class="top"><div class="logo"><svg viewBox="0 0 200 200" role="img" aria-label="Lipedema à Mesa"><defs><path id="ar" d="M26 100a74 74 0 0 1 148 0"/><path id="ab" d="M16 100a84 84 0 0 0 168 0"/></defs><circle cx="100" cy="100" r="96" fill="#fff8fb" stroke="#d6006d" stroke-width="4"/><circle cx="100" cy="100" r="60" fill="none" stroke="#d6006d" stroke-width="2"/><g font-family="Segoe UI,Roboto,Arial,sans-serif" font-weight="800" font-size="22" fill="#4a0566" text-anchor="middle"><text letter-spacing="4"><textPath href="#ar" startOffset="50%">LIPEDEMA</textPath></text><text letter-spacing="4"><textPath href="#ab" startOffset="50%">À MESA</textPath></text></g><circle cx="20" cy="112" r="3.5" fill="#d6006d"/><circle cx="180" cy="112" r="3.5" fill="#d6006d"/><circle cx="100" cy="100" r="30" fill="none" stroke="#4a0566" stroke-width="3"/><path d="M100 118c-18-12-20-24-12-29 6-3 10 1 12 5 2-4 6-8 12-5 8 5 6 17-12 29z" fill="#d6006d"/><g stroke="#4a0566" stroke-width="3" stroke-linecap="round" fill="none"><path d="M57 76v12c0 8 10 8 10 0V76M62 76v48M140 124V76c-7 5-9 18-5 26h5"/></g></svg></div></header><main id="screen">
+<h1 class="final-head">Se as suas pernas incham, doem e ficam marcadas até com a meia, assista a este vídeo 👇🏽</h1>
+<p class="subtitle">Toque no vídeo para ligar o som. As receitas aparecem logo abaixo, no fim da explicação.</p>
+<div class="vt" id="vsl"></div><p class="waiting" id="waiting">Assista ao vídeo até o final para liberar o seu acesso…</p><div id="planos" style="display:none"></div>
+</main><footer class="rodape">Material educativo. Não é diagnóstico e não substitui o seu médico.</footer></div><script>var PLANOS='<h2 class="esc">Escolha o seu e comece hoje</h2><section class="pl top"><span class="tag">Mais completo: tudo por R$ 10 a mais</span><h3>Completo</h3><img src="../img/conjunto.jpg" alt="Guia com os três bônus" width="1200" height="800"><p class="pr"><small>R$</small> 29,90</p><p class="uma">Pagamento único, sem mensalidade</p><a class="cta cta-final checkout" data-plano="Completo" data-valor="29.90" href="#">QUERO O COMPLETO</a><ul><li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#d6006d" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l6 6L20 6"/></svg><span>Guia com 50 receitas com foto</span></li><li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#d6006d" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l6 6L20 6"/></svg><span>Mapa de trocas</span></li><li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#d6006d" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l6 6L20 6"/></svg><span>Supermercado sem Dúvidas</span></li><li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#d6006d" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l6 6L20 6"/></svg><span>Minha Primeira Semana à Mesa</span></li><li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#d6006d" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l6 6L20 6"/></svg><span>Agenda de 30 Dias</span></li></ul></section><section class="pl"><h3>Essencial</h3><p class="pr"><small>R$</small> 19,90</p><p class="uma">Pagamento único, sem mensalidade</p><a class="cta vaz checkout" data-plano="Essencial" data-valor="19.90" href="#">QUERO O ESSENCIAL</a><ul><li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#d6006d" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l6 6L20 6"/></svg><span>Guia com 50 receitas com foto</span></li><li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#d6006d" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l6 6L20 6"/></svg><span>Mapa de trocas</span></li></ul></section><section class="gar"><img src="../img/selo.jpg" alt="Garantia de 7 dias" width="800" height="800"><p><b>7 dias de garantia.</b> Se não for para você, peça o reembolso em até 7 dias e receba todo o valor de volta.</p></section><h2 class="esc">Ficou alguma dúvida?</h2><details class="copy"><summary>O guia cura o lipedema?</summary><p>Não. Nenhuma receita cura lipedema. O guia ajuda a organizar a alimentação, que é uma parte do cuidado.</p></details><details class="copy"><summary>Vou ter que cortar glúten, leite ou arroz?</summary><p>Não há corte geral. Se um profissional pediu alguma restrição, siga a orientação dele e use as trocas.</p></details><details class="copy"><summary>Os ingredientes são caros?</summary><p>Não. São alimentos de mercado e feira, sem suplemento e sem importado.</p></details><details class="copy"><summary>Como eu recebo?</summary><p>É um PDF. O acesso chega depois da confirmação do pagamento e abre no celular.</p></details><p class="fonte">Material educativo. Não substitui médico ou nutricionista. Este site não faz parte do Facebook nem da Meta.</p>';
+
+var VIDEO={src:"../v/vsl2/master.m3u8",capa:"../v/vsl2/capa.jpg",duracao:258,versao:"vsl2"};
+var BOTAO_SEGUNDO=165;
+var TESTE=/[?&]teste=1/.test(location.search);
+var CHECKOUT={Completo:"",Essencial:""}; /* links da Perfect Pay (os mesmos do quiz) */
+var PIXEL_ID="1182555307582346";        /* pixel proprio. Nunca enviar nome nem respostas */
+if(/^\d+$/.test(PIXEL_ID)&&(!TESTE||/[?&]px=1/.test(location.search))){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('set','autoConfig',false,PIXEL_ID);fbq('init',PIXEL_ID);fbq('track','PageView')}
+
+var $=function(i){return document.getElementById(i)};
+$('planos').innerHTML=PLANOS;var q=location.search.slice(1),ab=false;
+document.querySelectorAll('a.checkout').forEach(function(a){var u=CHECKOUT[a.dataset.plano];if(u)a.href=u+(q?(u.indexOf('?')>-1?'&':'?')+q:'');a.onclick=function(e){if(window.__vp)__vp.clicou(a.dataset.plano);if(!u){e.preventDefault();return}if(window.fbq)fbq('track','AddToCart',{content_name:a.dataset.plano,currency:'BRL',value:+a.dataset.valor})}});
+function abre(){if(ab)return;ab=true;$('planos').style.display='block';$('waiting').style.display='none';if(window.fbq)fbq('track','ViewContent',{content_name:'Oferta',currency:'BRL',value:29.90})}
+window.__vp=VSLPlayer($('vsl'),{src:VIDEO.src,capa:VIDEO.capa,duracao:VIDEO.duracao,botao:BOTAO_SEGUNDO,funil:'direto',versao:VIDEO.versao,aoLiberar:abre});
+</script></body></html>

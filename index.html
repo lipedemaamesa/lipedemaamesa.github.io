@@ -1,5 +1,5 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><meta name="color-scheme" content="light"><link rel="icon" href="data:,"><title>Avaliação sobre lipedema</title>
-<link rel="dns-prefetch" href="https://scripts.converteai.net"><link rel="dns-prefetch" href="https://cdn.converteai.net">
+<link rel="preconnect" href="https://cdn.jsdelivr.net"><script src="vsl-player.js"></script>
 <style>
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;padding:0}
@@ -110,7 +110,7 @@
   .fonte{font-size:13px;color:#6b5874;text-align:center;margin:14px 6px 0}
   .coment{background:#fff5fa;border:1px solid #f7c9e0;border-radius:16px;padding:26px 20px;text-align:center;min-height:190px;display:flex;flex-direction:column;justify-content:center}
   .coment p{font-size:21px;font-weight:700;line-height:1.35;margin:0 0 12px;color:#2b0a45}.coment span{font-size:15px;color:#6b5874}
-  .vt{margin:14px 0 6px;border-radius:14px;overflow:hidden;background:#000;aspect-ratio:16/9}
+  .vt{margin:14px 0 6px}
   body{background:#fff;color:#22222b}.wrap{box-shadow:none}h1,.coment p{color:#22222b}.info-text,.subtitle{color:#4b4b57}.info-text strong,.authority-sub{color:#22222b}
   .kicker-title{color:#8a8a96;font-size:13px}.option{border:1.5px solid #e6e6ec;box-shadow:none;color:#2c2c36}.option.selected{background:#fff5fa}.track,.load-track{background:#efeff3}.track{height:8px}
   .fill,.load-fill,.cta{background:#d6006d}.cta{box-shadow:none}.hero-img{border-radius:14px}
@@ -136,9 +136,8 @@
   .hero-img.baixa{max-height:210px;width:100%;object-fit:cover;object-position:center 60%}
   .seta{position:relative}.rodape{padding:0 24px 22px;font-size:13px;color:#6b5874;text-align:center}
 </style></head><body><div class="wrap"><header class="top" id="topbar"><div class="logo"><svg viewBox="0 0 200 200" role="img" aria-label="Lipedema à Mesa"><defs><path id="ar" d="M26 100a74 74 0 0 1 148 0"/><path id="ab" d="M16 100a84 84 0 0 0 168 0"/></defs><circle cx="100" cy="100" r="96" fill="#fff8fb" stroke="#d6006d" stroke-width="4"/><circle cx="100" cy="100" r="60" fill="none" stroke="#d6006d" stroke-width="2"/><g font-family="Segoe UI,Roboto,Arial,sans-serif" font-weight="800" font-size="22" fill="#4a0566" text-anchor="middle"><text letter-spacing="4"><textPath href="#ar" startOffset="50%">LIPEDEMA</textPath></text><text letter-spacing="4"><textPath href="#ab" startOffset="50%">À MESA</textPath></text></g><circle cx="20" cy="112" r="3.5" fill="#d6006d"/><circle cx="180" cy="112" r="3.5" fill="#d6006d"/><circle cx="100" cy="100" r="30" fill="none" stroke="#4a0566" stroke-width="3"/><path d="M100 118c-18-12-20-24-12-29 6-3 10 1 12 5 2-4 6-8 12-5 8 5 6 17-12 29z" fill="#d6006d"/><g stroke="#4a0566" stroke-width="3" stroke-linecap="round" fill="none"><path d="M57 76v12c0 8 10 8 10 0V76M62 76v48M140 124V76c-7 5-9 18-5 26h5"/></g></svg></div><div class="progress-row"><span class="back-spacer" id="backSpacer" aria-hidden="true"></span><button class="back" id="backBtn" aria-label="Voltar" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><div class="track" role="progressbar" aria-label="Progresso" aria-valuemin="0" aria-valuemax="100" id="track"><div class="fill" id="fill"></div></div></div></header><main id="screen" aria-live="polite"></main><footer class="rodape">Avaliação educativa. Não é diagnóstico e não substitui o seu médico.</footer></div><script>
-var CONTA="36240da4-b323-4050-9e8b-3e39ff607d5c",PLAYER="6b22b4dbfe4a7432c3afb698"; /* video da VTurb */
+var VIDEO={src:"v/vsl2/master.m3u8",capa:"v/vsl2/capa.jpg",duracao:258,versao:"vsl2"}; /* player proprio (vsl-player.js), sem VTurb */
 var BOTAO_SEGUNDO=165;  /* segundo da VSL em que o botao aparece */
-var VIDEO_CURTO="";     /* player VTurb do video de 34s. Vazio = a tela e pulada */
 var TESTE=/[?&]teste=1/.test(location.search); /* ?teste=1 mostra o botao em 8s */
 var CHECKOUT={Completo:"",Essencial:""}; /* links da Perfect Pay */
 var PIXEL_ID="1182555307582346";        /* pixel proprio. Nunca enviar nome nem respostas */
@@ -171,19 +170,17 @@ var N=steps.length,current=0,timers=[],$=function(i){return document.getElementB
 function clr(){timers.forEach(function(t){clearTimeout(t);clearInterval(t)});timers=[]}
 function later(f,m){timers.push(setTimeout(f,m))}
 function go(n){current=n;render()}
-function player(box,id,pronto){var p=document.createElement('vturb-smartplayer');p.id='vid-'+id;p.style.cssText='display:block;margin:0 auto;width:100%';box.appendChild(p);if(pronto)p.addEventListener('player:ready',function(){pronto(p)});var s=document.createElement('script');s.async=true;s.src='https://scripts.converteai.net/'+CONTA+'/players/'+id+'/v4/player.js';document.head.appendChild(s);return s}
 function render(){clr();var s=current+1,top=s<=N-3;$('topbar').style.display=top?'':'none';$('backBtn').style.display=s<2?'none':'grid';$('backSpacer').style.display=s<2?'':'none';var pc=Math.round(s/N*100);$('fill').style.width=pc+'%';$('track').setAttribute('aria-valuenow',pc);
 screen_.style.animation='none';screen_.innerHTML=steps[current]();screen_.offsetWidth;screen_.style.animation='';scrollTo(0,0);var x=screen_.querySelector('h1');if(x)x.focus({preventScroll:true});if($('nm'))$('nm').textContent=R.nome;
 var foi=false;screen_.querySelectorAll('[data-next]').forEach(function(b){b.addEventListener('click',function(){if(foi)return;foi=true;if(current==0)ev('Quiz_Inicio');if(b.dataset.k)R[b.dataset.k]=b.dataset.v;var o=b.classList.contains('option');if(o)b.classList.add('selected');later(function(){go(current+1)},o?240:60)})});
-if($('nome'))nome();if($('curto'))player($('curto'),VIDEO_CURTO);if($('carCard'))carro();if($('load0'))carrega();if($('vsl'))fim()}
+if($('nome'))nome();if($('carCard'))carro();if($('load0'))carrega();if($('vsl'))fim()}
 function nome(){var n=$('nome'),b=$('okNome');n.value=R.nome;b.disabled=!n.value;n.oninput=function(){b.disabled=!n.value.trim()};function ok(){var x=n.value.trim().split(/\s+/)[0];if(!x)return;R.nome=x.charAt(0).toUpperCase()+x.slice(1);go(current+1)}b.onclick=ok;n.onkeydown=function(e){if(e.key=='Enter')ok()}}
 function carro(){var k=0,c=$('carCard'),d=$('carDots'),iv;function show(i){k=(i+COMENT.length)%COMENT.length;c.innerHTML=com(COMENT[k]);d.innerHTML=COMENT.map(function(_,j){return '<button class="dot'+(j==k?' on':'')+'" aria-label="Comentário '+(j+1)+'"></button>'}).join('');[].forEach.call(d.children,function(e,j){e.onclick=function(){show(j);re()}})}function re(){clearInterval(iv);iv=setInterval(function(){show(k+1)},4500);timers.push(iv)}$('carPrev').onclick=function(){show(k-1);re()};$('carNext').onclick=function(){show(k+1);re()};show(0);re()}
 function carrega(){ev('Quiz_Completo');var k=0,c=$('loadCard');c.innerHTML=com(COMENT[0]);timers.push(setInterval(function(){k=(k+1)%COMENT.length;c.innerHTML=com(COMENT[k])},2600));var at=250;[1900,1900,2300].forEach(function(dur,i){later(function(){var t0=performance.now(),iv=setInterval(function(){var p=Math.min(100,Math.round((performance.now()-t0)/dur*100));$('load'+i).style.width=p+'%';$('pct'+i).textContent=p+'%';if(p>=100)clearInterval(iv)},30);timers.push(iv)},at);at+=dur+250});later(function(){go(current+1)},at+500)}
 function fim(){var q=location.search.slice(1),ab=false;
-document.querySelectorAll('a.checkout').forEach(function(a){var u=CHECKOUT[a.dataset.plano];if(u)a.href=u+(q?(u.indexOf('?')>-1?'&':'?')+q:'');a.onclick=function(e){if(!u){e.preventDefault();return}if(window.fbq)fbq('track','AddToCart',{content_name:a.dataset.plano,currency:'BRL',value:+a.dataset.valor})}});
+document.querySelectorAll('a.checkout').forEach(function(a){var u=CHECKOUT[a.dataset.plano];if(u)a.href=u+(q?(u.indexOf('?')>-1?'&':'?')+q:'');a.onclick=function(e){if(window.__vp)__vp.clicou(a.dataset.plano);if(!u){e.preventDefault();return}if(window.fbq)fbq('track','AddToCart',{content_name:a.dataset.plano,currency:'BRL',value:+a.dataset.valor})}});
 function abre(){if(ab)return;ab=true;$('planos').style.display='block';$('waiting').style.display='none';if(window.fbq)fbq('track','ViewContent',{content_name:'Oferta',currency:'BRL',value:29.90})}
-if(TESTE)later(abre,8000);var ok=false,s=player($('vsl'),PLAYER,function(p){ok=true;p.displayHiddenElements(BOTAO_SEGUNDO,['.hide'],{persist:true})});s.onerror=abre;
-timers.push(setInterval(function(){if(getComputedStyle($('sinal')).display!='none')abre()},300));later(function(){if(!ok&&!customElements.get('vturb-smartplayer'))abre()},12000)}
+window.__vp=VSLPlayer($('vsl'),{src:VIDEO.src,capa:VIDEO.capa,duracao:VIDEO.duracao,botao:BOTAO_SEGUNDO,funil:'quiz',versao:VIDEO.versao,aoLiberar:abre})}
 $('backBtn').onclick=function(){if(current)go(current-1)};
 ['marca','conjunto','selo'].forEach(function(n){new Image().src='img/'+n+'.jpg'});
 var tl=/[?&]tela=(\d+)/.exec(location.search);if(TESTE&&tl){R.nome='Ana';R.dor='Pra mim isso era celulite';R.perda='Não uso short nem saia';R.tent='Emagreci, mas o inchaço ficou';R.trava='Não sei o que comer no dia a dia';current=Math.min(N,+tl[1])-1} /* ?teste=1&tela=5 abre direto na tela 5 */
