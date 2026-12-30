@@ -79,13 +79,23 @@ tr:last-child td{border-bottom:0}
 pre{background:#0a0b0e;border:1px solid var(--linha);border-radius:12px;padding:16px;overflow:auto;font:13px/1.6 ui-monospace,Consolas,monospace;color:#d7dbe6;margin:0}
 .copiar{float:right;margin:-4px 0 8px}
 /* premiações */
-.niveis{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
-.nivel{background:var(--painel);border:1px solid var(--linha);border-radius:var(--r);padding:22px;text-align:center;position:relative;overflow:hidden}
-.nivel .med{width:84px;height:84px;margin:0 auto 12px;border-radius:50%;display:grid;place-items:center;font-size:34px;filter:grayscale(1) brightness(.6)}
-.nivel.ok .med{filter:none}.nivel.ok{border-color:rgba(255,197,61,.45)}
-.nivel b{font:800 20px "Bricolage Grotesque"}.nivel p{color:var(--suave);margin:4px 0 0;font-size:14px}
-.nivel .selo{position:absolute;top:12px;right:12px;font-size:11px;font-weight:700;padding:3px 9px;border-radius:99px;background:var(--painel2);color:var(--fraco)}
-.nivel.ok .selo{background:rgba(47,208,138,.15);color:var(--verde)}
+.trilha{position:relative;display:grid;gap:14px;padding-left:46px;max-width:860px}
+.trilha:before{content:"";position:absolute;left:21px;top:20px;bottom:20px;width:4px;border-radius:4px;background:var(--painel2)}
+.trilha .enche{position:absolute;left:21px;top:20px;width:4px;border-radius:4px;background:linear-gradient(180deg,var(--lar),rgba(198,255,61,.4));box-shadow:0 0 14px rgba(198,255,61,.5)}
+.passo{position:relative;background:var(--painel);border:1px solid var(--linha);border-radius:var(--r);padding:16px 18px;display:grid;grid-template-columns:56px 1fr auto;gap:16px;align-items:center;animation:sobe .5s both}
+.passo .pino{position:absolute;left:-36px;top:50%;width:22px;height:22px;margin-top:-11px;border-radius:50%;background:var(--bg);border:3px solid var(--painel2)}
+.passo.ok .pino{background:var(--lar);border-color:var(--lar);box-shadow:0 0 0 5px rgba(198,255,61,.15)}
+.passo.prox .pino{border-color:var(--lar);animation:pulsa 1.6s infinite}
+.passo .med{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;font-size:28px;background:var(--painel2);filter:grayscale(1);opacity:.55}
+.passo.ok .med,.passo.prox .med{filter:none;opacity:1}.passo.ok .med{background:rgba(198,255,61,.14)}
+.passo b{font:800 19px "Bricolage Grotesque"}.passo .meta{color:var(--lar);font-weight:700;font-size:13px;letter-spacing:.04em}
+.passo p{margin:2px 0 0;color:var(--suave);font-size:14px}.passo small{display:block;color:var(--ama);font-size:12px;margin-top:4px}
+.passo .est{font-size:11px;font-weight:700;padding:4px 10px;border-radius:99px;background:var(--painel2);color:var(--fraco);white-space:nowrap}
+.passo.ok .est{background:rgba(198,255,61,.15);color:var(--lar)}.passo.prox .est{background:var(--lar);color:#0b0c10}
+.passo.prox{border-color:rgba(198,255,61,.45);background:linear-gradient(100deg,rgba(198,255,61,.08),var(--painel) 55%)}
+.passo .barra{grid-column:2/4;height:6px;background:var(--painel2);border-radius:9px;overflow:hidden}.passo .barra i{display:block;height:100%;background:var(--lar)}
+.resumo{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:20px}
+@keyframes pulsa{0%,100%{box-shadow:0 0 0 0 rgba(198,255,61,.5)}50%{box-shadow:0 0 0 8px rgba(198,255,61,0)}}
 .campo{display:grid;gap:6px;margin-bottom:14px}.campo label{font-size:13px;font-weight:600;color:var(--suave)}
 .campo input{background:var(--painel2);border:1px solid var(--linha);border-radius:10px;padding:10px 12px;color:var(--texto);font:inherit}
 #tip{position:fixed;pointer-events:none;background:#000;border:1px solid var(--linha);color:#fff;font-size:13px;padding:7px 10px;border-radius:9px;display:none;z-index:20}
@@ -118,7 +128,14 @@ var VIDEOS={
  vsl2:{nome:'VSL Lipedema à Mesa',oferta:'Lipedema à Mesa',capa:'../v/vsl2/capa.jpg',src:'v/vsl2/master.m3u8',duracao:258,preco:165,funis:{quiz:'Quiz → VSL',direto:'Anúncio → VSL direta'}}
 };
 var API='https://n8n.linikerwambaster.com.br/webhook/vsl-painel';
-var NIVEIS=[{n:'Partida',meta:1000,ic:'🔑',cor:'linear-gradient(135deg,#6b4a2b,#c58a4a)'},{n:'Turbo',meta:10000,ic:'⚡',cor:'linear-gradient(135deg,#7d8796,#dfe5ee)'},{n:'Nitro',meta:100000,ic:'🔥',cor:'linear-gradient(135deg,#c6ff3d,#e9ffb0)'},{n:'Foguete',meta:1000000,ic:'🚀',cor:'linear-gradient(135deg,#9b7bff,#c6ff3d)'}];
+var NIVEIS=[
+ {n:'Partida',meta:10000,ic:'🏅',premio:'Placa TurboPlay 10 mil plays',obs:'Lançamento: placa para os 100 primeiros (depois vira pulseira)'},
+ {n:'Ignição',meta:50000,ic:'🎁',premio:'Placa 50 mil plays + mimo TurboPlay'},
+ {n:'Turbo',meta:100000,ic:'⚡',premio:'Placa 100 mil plays + kit TurboPlay'},
+ {n:'Nitro',meta:200000,ic:'🔥',premio:'Prêmio a definir'},
+ {n:'Hiper',meta:400000,ic:'💎',premio:'Prêmio a definir'},
+ {n:'Órbita',meta:500000,ic:'🛰️',premio:'Prêmio a definir'},
+ {n:'Foguete',meta:1000000,ic:'🚀',premio:'Troféu 1 milhão de plays'}];
 var CORES=['#c6ff3d','#9b7bff','#2fd08a','#e9ffb0','#4cc3ff'];
 var dias=0,dados=null,$=function(s){return document.querySelector(s)};
 function pct(a,b){return b?Math.round(a/b*1000)/10:0}
@@ -171,7 +188,12 @@ T.video=function(id){var c=VIDEOS[id]||{nome:id,funis:{}};return pega({video:id}
 function dias2(o){var r={};Object.keys(o||{}).sort().reverse().forEach(function(k){var v=o[k];r[k.split('-').reverse().join('/')]={visitas:v.visitas,ligaram_som:null,viram_planos:v.viram_planos,clicaram:v.clicaram}});return r}
 T.geral=function(){return pega().then(function(d){var t=d.total;return '<div class="cab"><div><h1>Visão geral</h1><p class="sub">Todos os vídeos somados.</p></div>'+abas()+'</div><div class="kpis">'+kpi('Visitas',mil(t.visitas))+kpi('Plays',mil(t.deram_play),pct(t.deram_play,t.visitas)+'% das visitas')+kpi('Ligaram o som',pct(t.ligaram_som,t.deram_play)+'%')+kpi('Chegaram no preço',mil(t.viram_planos),pct(t.viram_planos,t.deram_play)+'% de quem deu play',1)+kpi('Cliques no comprar',mil(t.clicaram))+'</div>'+
  '<div class="cartao" style="margin-bottom:16px"><h3>Vídeos</h3>'+tabela(Object.fromEntries((d.videos||[]).map(function(v){return [nomeV(v.video),v]})),'Vídeo')+'</div><div class="dois"><div class="cartao"><h3>Por dia</h3>'+tabela(dias2(d.dia),'Dia',1)+'</div><div class="cartao"><h3>Aparelho</h3>'+tabela(d.aparelho,'Aparelho',1)+'</div></div>'})};
-T.premiacoes=function(){return pega({dias:''}).then(function(d){var tot=d.plays_total||0;return '<div class="cab"><div><h1>Premiações</h1><p class="sub">Cada play nos seus vídeos conta para subir de nível. Você está com <b style="color:var(--ama)">'+mil(tot)+' plays</b>.</p></div></div><div class="niveis">'+NIVEIS.map(function(n){var ok=tot>=n.meta;return '<div class="nivel'+(ok?' ok':'')+'"><span class="selo">'+(ok?'CONQUISTADO':pct(tot,n.meta)+'%')+'</span><div class="med" style="background:'+n.cor+'">'+n.ic+'</div><b>'+n.n+'</b><p>'+mil(n.meta)+' plays</p></div>'}).join('')+'</div>'})};
+T.premiacoes=function(){return pega({dias:''}).then(function(d){var tot=d.plays_total||0,ix=NIVEIS.findIndex(function(n){return tot<n.meta}),prox=NIVEIS[ix],ant=ix>0?NIVEIS[ix-1].meta:0;
+ var alt=ix<0?100:Math.max(0,(ix+(tot-ant)/(prox.meta-ant))/NIVEIS.length*100);
+ return '<div class="cab"><div><h1>Premiações</h1><p class="sub">Cada play nos seus vídeos conta. Siga o caminho e ganhe os prêmios TurboPlay.</p></div></div>'+
+ '<div class="resumo">'+kpi('Seus plays',mil(tot),'somando todos os vídeos',1)+kpi('Próximo prêmio',prox?prox.n:'Todos conquistados',prox?'faltam '+mil(prox.meta-tot)+' plays':'parabéns')+'</div>'+
+ '<div class="trilha"><span class="enche" style="height:calc('+alt+'% - 40px)"></span>'+NIVEIS.map(function(n,i){var ok=tot>=n.meta,pr=i==ix,base=i?NIVEIS[i-1].meta:0,p=ok?100:pr?Math.max(0,(tot-base)/(n.meta-base)*100):0;
+  return '<div class="passo'+(ok?' ok':pr?' prox':'')+'" style="animation-delay:'+(i*.05)+'s"><span class="pino"></span><div class="med">'+n.ic+'</div><div><div class="meta">'+mil(n.meta)+' PLAYS</div><b>'+n.n+'</b><p>'+n.premio+'</p>'+(n.obs?'<small>'+n.obs+'</small>':'')+'</div><span class="est">'+(ok?'CONQUISTADO':pr?'PRÓXIMO':'BLOQUEADO')+'</span>'+(pr?'<div class="barra"><i style="width:'+p+'%"></i></div>':'')+'</div>'}).join('')+'</div>'})};
 T.conversoes=function(){return Promise.resolve('<div class="cab"><div><h1>Conversões</h1><p class="sub">Como o TurboPlay mede quem foi para o checkout.</p></div></div><div class="grade"><div class="cartao"><h3>Hoje</h3><p>O player registra o clique no botão de compra de cada plano (<b>clicou</b>) e o Pixel da Meta recebe o AddToCart. Assim você vê por anúncio quantas pessoas chegaram no preço e quantas foram para pagar.</p></div><div class="cartao"><h3>Próximo passo</h3><p>Ligar o aviso de venda aprovada da plataforma de pagamento (Perfect Pay, Wiven) ao n8n para mostrar aqui vendas e faturamento por vídeo e por anúncio.</p></div></div>')};
 T.ab=function(){return Promise.resolve('<div class="cab"><div><h1>Testes A/B</h1><p class="sub">Em breve: dividir o tráfego entre duas versões do vídeo e ver qual segura mais e vende mais.</p></div></div><div class="cartao"><p>Já dá para comparar hoje: suba a versão nova com outro nome de vídeo (ex.: vsl3) e compare as duas em Meus vídeos.</p></div>')};
 T.config=function(){return Promise.resolve('<div class="cab"><div><h1>Configurações</h1><p class="sub">Como colocar o player TurboPlay numa página.</p></div></div><div class="grade">'+
