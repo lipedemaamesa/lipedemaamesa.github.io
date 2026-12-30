@@ -27,7 +27,7 @@ aside{border-right:1px solid var(--linha);padding:22px 14px;display:flex;flex-di
 .conteudo{min-width:0}
 .topo{display:flex;align-items:center;gap:18px;justify-content:flex-end;padding:16px 32px;border-bottom:1px solid var(--linha);position:sticky;top:0;z-index:5;background:rgba(11,12,16,.82);backdrop-filter:blur(10px)}
 .premio{display:flex;align-items:center;gap:12px;background:var(--painel);border:1px solid var(--linha);border-radius:999px;padding:7px 16px 7px 10px;cursor:pointer;min-width:300px}
-.premio .ic{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--ama),var(--lar));color:#0b0c10;font-size:13px}
+.premio .ic{width:30px;height:38px;object-fit:cover;border-radius:4px;box-shadow:0 0 0 1px #2b303b,0 4px 12px rgba(198,255,61,.18);margin:-4px 0;transition:transform .2s}.premio:hover .ic{transform:scale(1.12) rotate(-3deg)}
 .premio .tx{flex:1;font-size:12px;color:var(--suave)}.premio .tx b{color:var(--texto);font-size:13px}
 .premio .bar{height:5px;background:var(--painel2);border-radius:9px;margin-top:4px;overflow:hidden}.premio .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--lar),var(--ama));border-radius:9px}
 .perfil{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#2a2f3c,#1a1d25);border:1px solid var(--linha);display:grid;place-items:center;font-weight:700;font-size:14px}
@@ -131,7 +131,7 @@ pre{background:#0a0b0e;border:1px solid var(--linha);border-radius:12px;padding:
  <div class="rodape-lat" id="atual">carregando…</div>
 </aside>
 <div class="conteudo">
- <div class="topo"><a class="premio" href="#/premiacoes"><span class="ic">🏆</span><div class="tx"><b id="pPlays">0 plays</b> · <span id="pMeta">rumo à primeira meta</span><div class="bar"><i id="pBar" style="width:0"></i></div></div></a><div class="perfil">L</div></div>
+ <div class="topo"><a class="premio" href="#/premiacoes"><img class="ic" id="pPlaca" src="marca/placas/mini_placa_01_10mil_iniciado_prata.jpg" alt="Placa do próximo nível"><div class="tx"><b id="pPlays">0 plays</b> · <span id="pMeta">rumo à primeira meta</span><div class="bar"><i id="pBar" style="width:0"></i></div></div></a><div class="perfil">L</div></div>
  <main id="tela"></main>
 </div>
 </div>
@@ -163,7 +163,7 @@ function pega(q){return fetch(API+'?'+new URLSearchParams(Object.assign({dias:di
 /* ===== premiações no topo ===== */
 function premio(total){var prox=NIVEIS.find(function(n){return total<n.meta})||NIVEIS[NIVEIS.length-1],ant=NIVEIS[NIVEIS.indexOf(prox)-1];
  $('#pPlays').textContent=mil(total)+' plays';$('#pMeta').textContent=total>=prox.meta?'nível máximo':'faltam '+mil(prox.meta-total)+' para '+prox.n;
- var base=ant?ant.meta:0;$('#pBar').style.width=Math.min(100,(total-base)/(prox.meta-base)*100)+'%'}
+ $('#pPlaca').src=prox.img;$('#pPlaca').title=prox.n+' · '+prox.metal;var base=ant?ant.meta:0;$('#pBar').style.width=Math.min(100,(total-base)/(prox.meta-base)*100)+'%'}
 
 /* ===== curva de retenção ===== */
 function curva(series,preco){var W=1000,H=300,L=46,R=14,T=14,B=30,dur=Math.max.apply(null,series.map(function(s){return s.r.duracao||0}).concat([60]));
