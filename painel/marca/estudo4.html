@@ -1,0 +1,47 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Figtree:wght@500&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#06070a;font-family:Figtree;color:#8b91a1}
+.g{display:grid;grid-template-columns:repeat(3,260px);gap:10px;padding:10px}
+.c{background:#0B0C10;border-radius:14px;padding:14px 8px;display:flex;flex-direction:column;align-items:center;gap:14px}
+.c span{align-self:flex-start;font-size:13px;color:#5c6273;padding-left:6px}
+.logo{display:flex;align-items:center;gap:8px}.logo svg{width:42px;height:42px}
+.logo b{font:800 27px/1 "Bricolage Grotesque";color:#fff;letter-spacing:-.035em}.logo i{font:500 11px Figtree;font-style:normal;color:#8b91a1;letter-spacing:.2em;align-self:flex-end;margin-bottom:5px}
+.mini{display:flex;gap:12px;align-items:flex-end}.mini svg:nth-child(1){width:32px;height:32px}.mini svg:nth-child(2){width:16px;height:16px}
+</style></head><body><div class="g" id="g"></div>
+<script>
+var PLAY='M30 14.6c0-2.6 2.9-4.1 5-2.6l20.6 17.2c1.9 1.5 1.9 4.4 0 5.9L35 52.3c-2.1 1.5-5 0-5-2.6z';
+var BARRAS='<path d="M14 24h13.5v6.2H7.5z"/><path d="M16.5 34.6h11v6.2H11z"/>';
+var EX=40.2,EY=32.2,EW=7.6,EH=4.6; /* centro e meia largura/altura do olho */
+function n(v){return v.toFixed(2)}
+function olho(k){ /* k = escala */
+ var w=EW*k,h=EH*k,s='';
+ var cima='M'+n(EX-w)+' '+EY+' C'+n(EX-w*.55)+' '+n(EY-h*1.05)+' '+n(EX+w*.55)+' '+n(EY-h*1.05)+' '+n(EX+w)+' '+EY;
+ var baixo='M'+n(EX-w)+' '+EY+' C'+n(EX-w*.55)+' '+n(EY+h*.95)+' '+n(EX+w*.55)+' '+n(EY+h*.95)+' '+n(EX+w)+' '+EY;
+ /* recorte do olho (para a íris não vazar) */
+ s+='<clipPath id="CL"><path d="'+cima+' C'+n(EX+w*.55)+' '+n(EY+h*.95)+' '+n(EX-w*.55)+' '+n(EY+h*.95)+' '+n(EX-w)+' '+EY+'Z"/></clipPath>';
+ /* pálpebra dupla em cima, contorno embaixo */
+ s+='<path d="'+cima+'" stroke-width=".55"/><path d="'+baixo+'" stroke-width=".4"/>';
+ s+='<path d="M'+n(EX-w*1.06)+' '+n(EY-.25)+' C'+n(EX-w*.55)+' '+n(EY-h*1.45)+' '+n(EX+w*.55)+' '+n(EY-h*1.45)+' '+n(EX+w*1.06)+' '+n(EY-.25)+'" stroke-width=".3"/>';
+ s+='<path d="M'+n(EX-w*.9)+' '+n(EY+.5)+' C'+n(EX-w*.5)+' '+n(EY+h*1.25)+' '+n(EX+w*.5)+' '+n(EY+h*1.25)+' '+n(EX+w*.9)+' '+n(EY+.5)+'" stroke-width=".22"/>';
+ /* íris em anéis de gravura */
+ var R=h*.92,g='';for(var r=R;r>.9*k;r-=.42*k)g+='<circle cx="'+EX+'" cy="'+EY+'" r="'+n(r)+'" stroke-width=".2"/>';
+ g+='<circle cx="'+EX+'" cy="'+EY+'" r="'+n(1.15*k)+'" fill="#0B0C10" stroke="none"/>';
+ /* brilho */
+ g+='<circle cx="'+n(EX+.9*k)+'" cy="'+n(EY-.9*k)+'" r="'+n(.38*k)+'" fill="#C6FF3D" stroke="none"/>';
+ /* sombreado fino na parte branca do olho */
+ for(var x=EX-w;x<EX+w;x+=.6)g+='<line x1="'+n(x)+'" y1="'+n(EY-h)+'" x2="'+n(x+.8)+'" y2="'+n(EY+h)+'" stroke-width=".1" opacity=".55"/>';
+ s+='<g clip-path="url(#CL)">'+g+'</g>';
+ return s}
+function hachura(){ /* linhas de gravura no corpo da pirâmide, ficam longe do olho */
+ var s='';for(var y=13;y<52;y+=.95)s+='<line x1="28" y1="'+n(y)+'" x2="60" y2="'+n(y+2.4)+'" stroke-width=".13"/>';
+ return '<mask id="MH"><rect width="64" height="64" fill="#fff"/><ellipse cx="'+EX+'" cy="'+EY+'" rx="'+(EW*1.25)+'" ry="'+(EH*1.8)+'" fill="#000"/></mask><g mask="url(#MH)">'+s+'</g>'}
+function raios(){var s='';for(var i=0;i<28;i++){var a=i/28*Math.PI*2,r1=EW*1.35,r2=30;s+='<line x1="'+n(EX+Math.cos(a)*r1)+'" y1="'+n(EY+Math.sin(a)*r1*.75)+'" x2="'+n(EX+Math.cos(a)*r2)+'" y2="'+n(EY+Math.sin(a)*r2)+'" stroke-width=".16"/>'}return s}
+function dentro(op,tipo){var c='';if(tipo=='h')c+=hachura();if(tipo=='r')c+=raios();
+ return '<defs><clipPath id="CP"><path d="'+PLAY+'"/></clipPath></defs><g clip-path="url(#CP)"><g fill="none" stroke="#0B0C10" stroke-linecap="round" opacity="'+op+'">'+c+olho(1)+'</g></g>'}
+var V=[['Q · olho de gravura, 30%',.30,''],['R · olho de gravura, 45%',.45,''],['S · olho de gravura, 60%',.60,''],
+       ['T · olho + linhas de gravura, 35%',.35,'h'],['U · olho + linhas de gravura, 50%',.50,'h'],['V · olho + raios finos, 45%',.45,'r']];
+var k=0;function simb(op,t){k++;return '<svg viewBox="0 0 64 64"><g fill="#C6FF3D"><path d="'+PLAY+'"/>'+BARRAS+'</g>'+dentro(op,t).replace(/"CP"/g,'"CP'+k+'"').replace(/#CP\)/g,'#CP'+k+')').replace(/"CL"/g,'"CL'+k+'"').replace(/#CL\)/g,'#CL'+k+')').replace(/"MH"/g,'"MH'+k+'"').replace(/#MH\)/g,'#MH'+k+')')+'</svg>'}
+document.getElementById('g').innerHTML=V.map(function(v){
+ return '<div class="c"><span>'+v[0]+'</span>'+simb(v[1],v[2]).replace('<svg','<svg width="240" height="240"')+'<div class="logo">'+simb(v[1],v[2])+'<b>TurboPlay</b><i>VSL</i></div><div class="mini">'+simb(v[1],v[2])+simb(v[1],v[2])+'</div></div>'}).join('');
+</script></body></html>

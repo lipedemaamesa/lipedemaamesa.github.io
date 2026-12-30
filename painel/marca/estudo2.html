@@ -1,0 +1,37 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Figtree:wght@500&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#06070a;font-family:Figtree;color:#8b91a1}
+.g{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:12px}
+.c{background:#0B0C10;border-radius:14px;padding:16px;display:flex;flex-direction:column;align-items:center;gap:14px}
+.c span{align-self:flex-start;font-size:13px;color:#5c6273}
+.big{width:200px;height:200px}
+.logo{display:flex;align-items:center;gap:10px}.logo svg{width:42px;height:42px}
+.logo b{font:800 27px/1 "Bricolage Grotesque";color:#fff;letter-spacing:-.035em}.logo i{font:500 12px Figtree;font-style:normal;color:#8b91a1;letter-spacing:.2em;align-self:flex-end;margin-bottom:6px}
+.mini{display:flex;gap:12px;align-items:flex-end}.mini svg:nth-child(1){width:32px;height:32px}.mini svg:nth-child(2){width:16px;height:16px}
+</style></head><body><div class="g" id="g"></div>
+<script>
+var PLAY='M30 14.6c0-2.6 2.9-4.1 5-2.6l20.6 17.2c1.9 1.5 1.9 4.4 0 5.9L35 52.3c-2.1 1.5-5 0-5-2.6z';
+var BARRAS='<path d="M14 24h13.5v6.2H7.5z"/><path d="M16.5 34.6h11v6.2H11z"/>';
+var CX=39.5,CY=32.2;
+function raios(n,r,w){var s='';for(var i=0;i<n;i++){var a=i/n*Math.PI*2;s+='<line x1="'+(CX+Math.cos(a)*r)+'" y1="'+(CY+Math.sin(a)*r)+'" x2="'+(CX+Math.cos(a)*40)+'" y2="'+(CY+Math.sin(a)*40)+'" stroke-width="'+w+'"/>'}return s}
+var OLHO=function(w,esc){var k=esc||1;return '<path d="M'+(CX-7.5*k)+' '+CY+'c'+(2.6*k)+' '+(-3*k)+' '+(5*k)+' '+(-4.4*k)+' '+(7.5*k)+' '+(-4.4*k)+'s'+(4.9*k)+' '+(1.4*k)+' '+(7.5*k)+' '+(4.4*k)+'c'+(-2.6*k)+' '+(3*k)+' '+(-5*k)+' '+(4.4*k)+' '+(-7.5*k)+' '+(4.4*k)+'s'+(-4.9*k)+' '+(-1.4*k)+' '+(-7.5*k)+' '+(-4.4*k)+'z" fill="none" stroke-width="'+w+'"/>'};
+var TRI=function(w){return '<path d="M33.4 19.5 L51 32.2 L33.4 44.9Z" fill="none" stroke-width="'+w+'" stroke-linejoin="round"/>'};
+var V=[
+ ['E · olho + raios em verde escuro',
+  '<g stroke="#8DBA22">'+raios(24,6,.55)+'</g><g stroke="#6E9418">'+OLHO(1.1)+'</g><circle cx="'+CX+'" cy="'+CY+'" r="2" fill="#6E9418"/>'],
+ ['F · triângulo interno + olho (pirâmide)',
+  '<g stroke="#7FA81D">'+TRI(.9)+OLHO(1)+'</g><circle cx="'+CX+'" cy="'+CY+'" r="1.9" fill="#7FA81D"/>'],
+ ['G · tudo junto: raios, pirâmide e olho',
+  '<g stroke="#9CCB28">'+raios(20,8,.45)+'</g><g stroke="#76A01B">'+TRI(.8)+OLHO(1)+'</g><circle cx="'+CX+'" cy="'+CY+'" r="1.9" fill="#76A01B"/>'],
+ ['H · bem sutil (só aparece de perto)',
+  '<g stroke="#ADDC33">'+raios(24,6,.5)+'</g><g stroke="#9DCB2C">'+OLHO(1)+'</g><circle cx="'+CX+'" cy="'+CY+'" r="2" fill="#9DCB2C"/>'],
+ ['I · pirâmide com degraus + olho na ponta',
+  '<g stroke="#7FA81D" stroke-width=".75"><line x1="37.2" y1="22.3" x2="37.2" y2="42.1"/><line x1="40.8" y1="24.9" x2="40.8" y2="39.5"/>'+TRI(.8)+'</g><g stroke="#6E9418">'+OLHO(.8,.55).replace(/39\.5/g,'45.2')+'</g><circle cx="45.2" cy="'+CY+'" r="1.2" fill="#6E9418"/>'],
+ ['J · olho grande ocupando o play',
+  '<g stroke="#7FA81D">'+OLHO(1.3,1.35)+'</g><circle cx="'+CX+'" cy="'+CY+'" r="4" fill="none" stroke="#7FA81D" stroke-width="1.2"/><circle cx="'+CX+'" cy="'+CY+'" r="1.6" fill="#7FA81D"/>']
+];
+function simb(id,dentro){return '<svg viewBox="0 0 64 64"><defs><clipPath id="'+id+'"><path d="'+PLAY+'"/></clipPath></defs><g fill="#C6FF3D"><path d="'+PLAY+'"/>'+BARRAS+'</g><g clip-path="url(#'+id+')" fill="none" stroke-linecap="round">'+dentro+'</g></svg>'}
+document.getElementById('g').innerHTML=V.map(function(v,i){var s=function(k){return simb('c'+i+k,v[1])};
+ return '<div class="c"><span>'+v[0]+'</span><div class="big">'+s('a').replace('<svg','<svg width="200" height="200"')+'</div><div class="logo">'+s('b')+'<b>TurboPlay</b><i>VSL</i></div><div class="mini">'+s('c')+s('d')+'</div></div>'}).join('');
+</script></body></html>

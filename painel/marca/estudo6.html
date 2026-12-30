@@ -1,0 +1,27 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Figtree:wght@500&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#06070a;font-family:Figtree;color:#8b91a1}
+.g{display:grid;grid-template-columns:repeat(3,260px);gap:10px;padding:10px}
+.c{background:#0B0C10;border-radius:14px;padding:14px 8px;display:flex;flex-direction:column;align-items:center;gap:14px}
+.c span{align-self:flex-start;font-size:13px;color:#5c6273;padding-left:6px}
+.logo{display:flex;align-items:center;gap:6px}.logo svg{width:46px;height:46px}
+.logo b{font:800 27px/1 "Bricolage Grotesque";color:#fff;letter-spacing:-.035em}.logo i{font:500 11px Figtree;font-style:normal;color:#8b91a1;letter-spacing:.2em;align-self:flex-end;margin-bottom:5px}
+.mini{display:flex;gap:12px;align-items:flex-end}.mini svg:nth-child(1){width:32px;height:32px}.mini svg:nth-child(2){width:16px;height:16px}
+</style></head><body><div class="g" id="g"></div>
+<script>
+var TRI='M32 8.5 L50.2 39.6 L13.8 39.6Z';
+var RASTRO='<path d="M23.4 44.2h5.4v9.6l-5.4 3.6z"/><path d="M35.2 44.2h5.4v6.4l-5.4 3.6z"/>';
+var VERDE='#C6FF3D';
+/* a imagem (768 px) com o triângulo dela em x 84..692, y 106..619, encaixada no triângulo interno */
+var IMG='x="13.69" y="8.2" width="36.25" height="36.25"';
+var id=0;
+function simb(tipo,op){id++;var cp='cp'+id,s='<svg viewBox="0 0 64 64"><defs><clipPath id="'+cp+'"><path d="'+TRI+'" stroke-width="4" stroke-linejoin="round"/></clipPath></defs>';
+ if(tipo=='cheio'){s+='<path d="'+TRI+'" fill="'+VERDE+'" stroke="'+VERDE+'" stroke-width="4.6" stroke-linejoin="round"/><g fill="'+VERDE+'">'+RASTRO+'</g><image href="olho_escura.png" '+IMG+' opacity="'+op+'" clip-path="url(#'+cp+')"/>'}
+ else{s+='<g fill="'+VERDE+'">'+RASTRO+'</g><path d="'+TRI+'" fill="'+VERDE+'" opacity="'+(tipo=='contorno2'?.08:0)+'"/><image href="olho_verde.png" '+IMG+' opacity="'+op+'" clip-path="url(#'+cp+')"/><path d="'+TRI+'" fill="none" stroke="'+VERDE+'" stroke-width="2.8" stroke-linejoin="round"/>'}
+ return s+'</svg>'}
+var V=[['1 · foguete verde, imagem a 35%','cheio',.35],['2 · foguete verde, imagem a 55%','cheio',.55],['3 · foguete verde, imagem a 80%','cheio',.80],
+       ['4 · contorno verde, imagem verde a 60%','contorno',.60],['5 · contorno verde, imagem verde a 100%','contorno',1],['6 · contorno + fundo verde leve','contorno2',.9]];
+document.getElementById('g').innerHTML=V.map(function(v){
+ return '<div class="c"><span>'+v[0]+'</span>'+simb(v[1],v[2]).replace('<svg','<svg width="240" height="240"')+'<div class="logo">'+simb(v[1],v[2])+'<b>TurboPlay</b><i>VSL</i></div><div class="mini">'+simb(v[1],v[2])+simb(v[1],v[2])+'</div></div>'}).join('');
+</script></body></html>

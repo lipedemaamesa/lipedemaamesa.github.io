@@ -1,0 +1,35 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Figtree:wght@500&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#06070a;font-family:Figtree;color:#8b91a1}
+.g{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:12px}
+.c{background:#0B0C10;border-radius:14px;padding:16px 10px;display:flex;flex-direction:column;align-items:center;gap:16px}
+.c span{align-self:flex-start;font-size:13px;color:#5c6273;padding-left:6px}
+.logo{display:flex;align-items:center;gap:9px}.logo svg{width:44px;height:44px}
+.logo b{font:800 28px/1 "Bricolage Grotesque";color:#fff;letter-spacing:-.035em}.logo i{font:500 11px Figtree;font-style:normal;color:#8b91a1;letter-spacing:.2em;align-self:flex-end;margin-bottom:5px}
+.mini{display:flex;gap:12px;align-items:flex-end}.mini svg:nth-child(1){width:32px;height:32px}.mini svg:nth-child(2){width:16px;height:16px}
+</style></head><body><div class="g" id="g"></div>
+<script>
+var PLAY='M30 14.6c0-2.6 2.9-4.1 5-2.6l20.6 17.2c1.9 1.5 1.9 4.4 0 5.9L35 52.3c-2.1 1.5-5 0-5-2.6z';
+var BARRAS='<path d="M14 24h13.5v6.2H7.5z"/><path d="M16.5 34.6h11v6.2H11z"/>';
+/* pirâmide deitada (ponta para a direita), mesma proporção do play */
+function hh(x){return 13.7*(50.5-x)/16.5}  /* meia altura da pirâmide no x */
+function piramide(op,tijolos){
+ var w=.42,cap=43.6,gap=44.7,s='';
+ /* corpo da pirâmide, do x 34 até a base do topo */
+ s+='<path d="M'+cap+' '+(32.2-hh(cap))+' L34 18.5 L34 45.9 L'+cap+' '+(32.2+hh(cap))+'" />';
+ s+='<line x1="'+cap+'" y1="'+(32.2-hh(cap))+'" x2="'+cap+'" y2="'+(32.2+hh(cap))+'"/>';
+ if(tijolos){[37,40.3].forEach(function(x){s+='<line x1="'+x+'" y1="'+(32.2-hh(x))+'" x2="'+x+'" y2="'+(32.2+hh(x))+'" opacity=".55"/>'});
+  [[34,37,24.5],[34,37,32.2],[34,37,39.9],[37,40.3,28.3],[37,40.3,36.1],[40.3,43.6,32.2]].forEach(function(l){s+='<line x1="'+l[1]+'" y1="'+(l[2]-2)+'" x2="'+l[1]+'" y2="'+(l[2]-2)+'"/>';s+='<line x1="'+l[0]+'" y1="'+l[2]+'" x2="'+l[1]+'" y2="'+l[2]+'" opacity=".55"/>'})}
+ /* topo flutuando com o olho */
+ s+='<path d="M'+gap+' '+(32.2-hh(gap))+' L50.5 32.2 L'+gap+' '+(32.2+hh(gap))+'Z"/>';
+ var ex=46.6,ey=32.2;
+ s+='<path d="M'+(ex-2.1)+' '+ey+'q2.1 -1.75 4.2 0q-2.1 1.75 -4.2 0z"/>';
+ s+='<circle cx="'+ex+'" cy="'+ey+'" r=".72" fill="#0B0C10" stroke="none"/>';
+ return '<g fill="none" stroke="#0B0C10" stroke-width="'+w+'" stroke-linejoin="round" stroke-linecap="round" opacity="'+op+'">'+s+'</g>'}
+var V=[['K · opacidade 18% (quase invisível)',.18,0],['L · opacidade 28%',.28,0],['M · opacidade 40%',.40,0],
+       ['N · 28% com os tijolos da pirâmide',.28,1],['O · 40% com os tijolos',.40,1],['P · 18% com os tijolos',.18,1]];
+function simb(dentro){return '<svg viewBox="0 0 64 64"><g fill="#C6FF3D"><path d="'+PLAY+'"/>'+BARRAS+'</g>'+dentro+'</svg>'}
+document.getElementById('g').innerHTML=V.map(function(v){var s=simb(piramide(v[1],v[2]));
+ return '<div class="c"><span>'+v[0]+'</span>'+s.replace('<svg','<svg width="240" height="240"')+'<div class="logo">'+s+'<b>TurboPlay</b><i>VSL</i></div><div class="mini">'+s+s+'</div></div>'}).join('');
+</script></body></html>
